@@ -3,5 +3,15 @@
   "Time teste",
   "timeass"
  ],
- "eventos": []
+ "eventos": [
+  {
+   "id": "e1798749533662",
+   "tipo": "jogo",
+   "data": "2026-12-31T20:38:53.662Z",
+   "a": "Time teste",
+   "b": "timeass",
+   "ga": 90,
+   "gb": 1
+  }
+ ]
 }
