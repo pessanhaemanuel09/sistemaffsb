@@ -48,6 +48,14 @@
    "motivo": "muito beta",
    "a": "Time teste",
    "pts": 1e+83
+  },
+  {
+   "id": "e1798749743750",
+   "tipo": "punicao",
+   "data": "2026-12-31T20:42:23.750Z",
+   "motivo": "3",
+   "a": "timeass",
+   "pts": 3
   }
  ]
 }
