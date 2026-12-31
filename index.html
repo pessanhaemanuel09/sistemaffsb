@@ -1,0 +1,7 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="estilo.css"><title>Relatório da Liga</title></head><body>
+<h1>Relatório da Liga</h1><p id="aviso"></p>
+<h2>Classificação</h2><div class="caixa"><table id="tabela"></table></div><h2>Histórico e motivos</h2><div class="caixa"><ul id="historico"></ul></div><script src="comum.js"></script>
+<script>
+fetch('dados.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(mostrar)
+.catch(()=>document.getElementById('aviso').textContent='Não foi possível carregar os dados. Recarregue a página.');
+</script></body></html>

@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap');
+:root{--bg:#eef2f6;--card:#fff;--txt:#14233b;--azul:#1d3f8f;--ouro:#f2b705;--linha:#cbd5e1;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a2e;--card:#182641;--txt:#e8eefc;--azul:#8fb0ff;--linha:#34466b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:900px;padding:16px;background:var(--bg);color:var(--txt);font:16px Barlow,sans-serif}
+h1,h2{font-family:'Barlow Condensed',sans-serif;margin:24px 0 8px}
+h1{font-size:2.4rem;border-bottom:6px solid var(--ouro)}
+a{color:var(--azul)}
+.caixa{background:var(--card);border:1px solid var(--linha);border-radius:8px;padding:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:center}
+th,td{padding:8px 6px;border-bottom:1px solid var(--linha)}
+td:nth-child(2){text-align:left;font-weight:600}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--linha);border-radius:6px;padding:9px;width:100%;margin:4px 0}
+button{background:#1d3f8f;color:#fff;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5}
+li{margin-bottom:12px}
