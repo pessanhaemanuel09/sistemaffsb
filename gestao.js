@@ -28,22 +28,30 @@ async function gravar(mudar){
 }
 function atualizar(){
   mostrar(dados);
-  const op=dados.times.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
-  $('a').innerHTML=$('b').innerHTML=op;
-  $('jogo').innerHTML=Object.entries(calcular(dados).jogos).map(([id,j])=>`<option value="${id}">${esc(j.a)} ${j.ga} x ${j.gb} ${esc(j.b)}</option>`).join('');
+  $('a').innerHTML=$('b').innerHTML=timesDe(dados,$('comp').value).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
   campos();
 }
 function campos(){
-  const t=$('tipo').value;
-  $('jogo').hidden=t!=='corrigir';
-  $('la').hidden=t==='corrigir';
-  $('lb').hidden=!['jogo','wo'].includes(t);
-  $('la').firstChild.textContent=t==='wo'?'Vencedor':'Time';
-  $('lb').firstChild.textContent=t==='wo'?'Quem levou W.O.':'Adversário';
-  $('placar').hidden=!['jogo','corrigir'].includes(t);
+  const t=$('tipo').value,c=$('comp').value;
+  const usaJogo=['resultado','wo','corrigir'].includes(t);
+  const escolhido=$('jogo').value;
+  $('jogo').hidden=!usaJogo;
+  $('jogo').innerHTML=Object.entries(jogosDe(dados)).filter(([,j])=>j.c===c&&(t==='wo'?!j.wo:t==='resultado'?j.ga==null:j.ga!=null)).map(([id,j])=>`<option value="${id}">${esc(placar(j))}</option>`).join('');
+  if([...$('jogo').options].some(o=>o.value===escolhido))$('jogo').value=escolhido;
+  $('fase').hidden=t!=='agendar';
+  $('la').hidden=usaJogo&&t!=='wo';
+  $('lb').hidden=t!=='agendar';
+  $('la').firstChild.textContent=t==='wo'?'Quem levou W.O.':'Time';
+  if(t==='wo'){
+    const j=jogosDe(dados)[$('jogo').value];
+    $('a').innerHTML=(j?[j.a,j.b]:[]).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  }else $('a').innerHTML=timesDe(dados,c).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  $('placar').hidden=!['resultado','corrigir'].includes(t);
   $('pts').hidden=!['add','remover','punicao'].includes(t);
-  $('motivo').hidden=t==='jogo';
+  $('motivo').hidden=['agendar','resultado'].includes(t);
 }
+$('comp').onchange=atualizar;
+$('jogo').onchange=campos;
 $('tipo').onchange=campos;
 $('entrar').onclick=async()=>{
   try{
@@ -53,31 +61,32 @@ $('entrar').onclick=async()=>{
   }catch(e){aviso(e.message)}
 };
 $('criar').onclick=async()=>{
-  const n=$('novo').value.trim();
-  if(!n||dados.times.includes(n))return aviso('Digite um nome de time que ainda não existe.');
-  if(await gravar(d=>{if(!d.times.includes(n))d.times.push(n)}))$('novo').value='';
+  const c=$('comp').value,nomes=[...new Set($('novo').value.split('\n').map(n=>n.trim()).filter(Boolean))];
+  if(!nomes.length)return aviso('Digite pelo menos um time.');
+  if(await gravar(d=>nomes.forEach(n=>{if(!timesDe(d,c).includes(n))d.times.push({c,n})})))$('novo').value='';
 };
 $('salvar').onclick=async()=>{
-  const tipo=$('tipo').value,motivo=$('motivo').value.trim();
-  const e={id:'e'+Date.now(),tipo,data:new Date().toISOString()};
-  if(tipo!=='jogo'){
+  const tipo=$('tipo').value,c=$('comp').value,motivo=$('motivo').value.trim();
+  const e={id:'e'+Date.now(),tipo,c,data:new Date().toISOString()};
+  if(!['agendar','resultado'].includes(tipo)){
     if(!motivo)return aviso('Escreva o motivo.');
     e.motivo=motivo;
   }
-  if(tipo==='corrigir'){
-    const j=calcular(dados).jogos[$('jogo').value];
-    if(!j)return aviso('Ainda não há jogo para corrigir.');
-    e.jogo=$('jogo').value;e.antes=j.ga+' x '+j.gb;
+  if(['resultado','wo','corrigir'].includes(tipo)){
+    e.jogo=$('jogo').value;
+    const j=jogosDe(dados)[e.jogo];
+    if(!j)return aviso('Escolha um jogo. Se não houver, marque o jogo primeiro.');
+    if(tipo!=='resultado'&&j.ga!=null)e.antes=j.ga+' x '+j.gb;
+    if(tipo==='wo'){e.perdedor=$('a').value;e.ga=e.perdedor===j.a?0:3;e.gb=3-e.ga;}
   }else{
     e.a=$('a').value;
     if(!e.a)return aviso('Adicione um time primeiro.');
   }
-  if(tipo==='jogo'||tipo==='wo'){
-    e.b=$('b').value;
+  if(tipo==='agendar'){
+    e.b=$('b').value;e.fase=$('fase').value.trim();
     if(e.a===e.b)return aviso('Escolha dois times diferentes.');
   }
-  if(tipo==='wo'){e.ga=3;e.gb=0}
-  if(tipo==='jogo'||tipo==='corrigir'){
+  if(['resultado','corrigir'].includes(tipo)){
     for(const k of ['ga','gb']){
       const v=$(k).value;
       if(v===''||!Number.isInteger(+v)||+v<0)return aviso('Preencha o placar.');

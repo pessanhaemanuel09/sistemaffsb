@@ -6,17 +6,19 @@
 <input id="token" type="password" placeholder="Token de acesso">
 <button id="entrar">Entrar</button></div>
 <p id="aviso" role="status"></p>
+<h2>Competição</h2><select id="comp"></select>
 <div id="painel" hidden>
-<h2>Novo time</h2><div class="caixa"><input id="novo" placeholder="Nome do time"><button id="criar">Adicionar time</button></div>
+<h2>Adicionar times</h2><div class="caixa"><textarea id="novo" rows="4" placeholder="Um time por linha"></textarea><button id="criar">Adicionar à competição escolhida</button></div>
 <h2>Novo lançamento</h2><div class="caixa">
-<select id="tipo"><option value="jogo">Resultado de jogo</option><option value="add">Adicionar pontos</option><option value="remover">Remover pontos</option><option value="wo">W.O.</option><option value="punicao">Punição (perda de pontos)</option><option value="corrigir">Corrigir placar</option></select>
+<select id="tipo"><option value="agendar">Marcar jogo</option><option value="resultado">Resultado</option><option value="wo">W.O.</option><option value="corrigir">Corrigir placar</option><option value="add">Adicionar pontos</option><option value="remover">Remover pontos</option><option value="punicao">Punição (perda de pontos)</option></select>
+<input id="fase" placeholder="Rodada ou fase (opcional)">
 <select id="jogo"></select>
 <label id="la">Time<select id="a"></select></label>
 <label id="lb">Adversário<select id="b"></select></label>
-<div id="placar"><input id="ga" type="number" min="0" placeholder="Gols do time (ou do 1º)"><input id="gb" type="number" min="0" placeholder="Gols do adversário (ou do 2º)"></div>
+<div id="placar"><input id="ga" type="number" min="0" placeholder="Gols do 1º time"><input id="gb" type="number" min="0" placeholder="Gols do 2º time"></div>
 <input id="pts" type="number" min="1" placeholder="Quantos pontos">
 <textarea id="motivo" placeholder="Motivo (obrigatório)"></textarea>
 <button id="salvar">Salvar lançamento</button></div>
 </div>
-<h2>Classificação</h2><div class="caixa"><table id="tabela"></table></div><h2>Histórico e motivos</h2><div class="caixa"><ul id="historico"></ul></div><script src="comum.js"></script>
+<h2>Classificação</h2><div class="caixa"><table id="tabela"></table></div><h2>Jogos</h2><div class="caixa"><ul id="jogos"></ul></div><h2>Histórico e motivos</h2><div class="caixa"><ul id="historico"></ul></div><script src="comum.js"></script>
 <script src="gestao.js"></script></body></html>
